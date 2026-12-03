@@ -1,0 +1,49 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Auth Basics</title>
+  <link rel="icon" href="data:," />
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <main class="card">
+    <h1>Auth Basics</h1>
+
+    <!-- Logged out view -->
+    <section id="auth-section">
+      <div class="tabs">
+        <button id="tab-login" class="tab active" type="button">Login</button>
+        <button id="tab-signup" class="tab" type="button">Sign up</button>
+      </div>
+
+      <form id="login-form">
+        <label>Email <input type="email" name="email" required /></label>
+        <label>Password <input type="password" name="password" required /></label>
+        <button type="submit">Login</button>
+      </form>
+
+      <form id="signup-form" hidden>
+        <label>Name <input type="text" name="name" minlength="2" required /></label>
+        <label>Email <input type="email" name="email" required /></label>
+        <label>Password <input type="password" name="password" minlength="8" required /></label>
+        <button type="submit">Create account</button>
+      </form>
+    </section>
+
+    <!-- Logged in view -->
+    <section id="profile-section" hidden>
+      <p>Welcome, <strong id="user-name"></strong></p>
+      <p id="user-email"></p>
+      <button id="me-btn" type="button">Call /api/me</button>
+      <pre id="me-output"></pre>
+      <button id="logout-btn" type="button">Logout</button>
+    </section>
+
+    <p id="message" role="alert"></p>
+  </main>
+
+  <script src="app.js"></script>
+</body>
+</html>
